@@ -1,0 +1,31 @@
+body{
+    background-color: #F9EEDB;
+}
+#paragraph{
+    font-style: bold;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.controls {
+  font-family: Arial, sans-serif;
+  text-align: left;
+  max-width: 350px;
+  
+}
+
+.controls label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+  color: #444;
+}
+
+.controls input[type="text"] {
+  width: 100%;
+  padding: 6px 10px;
+  margin-bottom: 15px;
+  border: 1px solid #7E9E60;
+  border-radius: 6px;
+  font-size: 14px;
+}
+

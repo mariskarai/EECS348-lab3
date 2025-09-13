@@ -1,0 +1,58 @@
+
+<head>
+  <title>EECS348 LAB3- PRACTICE 4!!</title>
+  <style>
+    body { background-color: #f9eedb; 
+        font-family: sans-serif; 
+        text-align: center; }
+    table { margin: 20px auto; 
+        border-collapse: collapse; }
+    th, td { border: 1px solid #000; 
+        padding: 6px 12px; 
+        text-align: center; }
+    th { background: #f35b52; 
+        color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>EECS 348 Lab Three – Practice Four</h1>
+
+  <form method="post">
+    Size of the multiplication table:
+    <input type="text" name="size"> <!-- THIS SENDS THE size to the variable in php which will then size x size-->
+    <input type="submit" value="Calculate">
+  </form>
+
+  <!-- echo is way to print in kthink-->
+  <?php
+  if ($_SERVER["REQUEST_METHOD"] == "POST") {
+      $size = intval($_POST["size"]);
+      if ($size > 0) {
+          echo "<h2>Multiplication Table ($size × $size)</h2>";
+          echo "<table>";
+
+          echo "<tr><th></th>";
+          for ($i = 1; $i <= $size; $i++) {//similar to c
+              echo "<th>$i</th>";
+          }
+          echo "</tr>";
+
+          // rows
+          for ($row = 1; $row <= $size; $row++) {
+              echo "<tr>";
+              echo "<th>$row</th>";
+              for ($col = 1; $col <= $size; $col++) {
+                  echo "<td>" . ($row * $col) . "</td>";
+              }
+              echo "</tr>";
+          }
+
+          echo "</table>";
+      } else {
+          echo "<p>Please enter a positive number.</p>";
+      }
+  }
+  ?>
+</body>
+</html>
+
